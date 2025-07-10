@@ -1,4 +1,4 @@
-# Cirrhosis AI Diagnosis
+# CIRRHOSIS PREDICTION 
 
 This project focuses on identifying clinical and biochemical predictors of mortality in patients with cirrhosis, using both statistical analysis in R and predictive modeling in Python.
 
