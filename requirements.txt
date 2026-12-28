@@ -5,5 +5,7 @@ pandas==2.2.3
 scikit-learn==1.6.1
 matplotlib==3.10.3
 pytest==8.4.1
+seaborn==0.13.2
 # Only needed to rebuild the PDF report (reports/build_pdf.py)
 markdown==3.8.2
+
