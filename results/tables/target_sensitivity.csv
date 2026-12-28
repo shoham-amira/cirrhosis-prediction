@@ -1,0 +1,9 @@
+definition,patients,events,model,cv_roc_auc,se
+"Death vs censored, transplants excluded (primary)",275,113,Logistic Regression,0.8318,0.0277
+"Death vs censored, transplants excluded (primary)",275,113,Random Forest,0.8366,0.0288
+"Death vs all others, transplants counted as non-deaths",300,113,Logistic Regression,0.8337,0.0327
+"Death vs all others, transplants counted as non-deaths",300,113,Random Forest,0.8286,0.0363
+Death or transplant vs censored,300,138,Logistic Regression,0.8186,0.0385
+Death or transplant vs censored,300,138,Random Forest,0.8162,0.0390
+"Death within 3 years, unknown 3-year status excluded",280,54,Logistic Regression,0.8754,0.0319
+"Death within 3 years, unknown 3-year status excluded",280,54,Random Forest,0.8719,0.0302

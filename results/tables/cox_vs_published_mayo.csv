@@ -1,0 +1,6 @@
+"term","this_analysis","dickson_1989"
+"Age",0.039609,0.039
+"log(Bilirubin)",0.86355,0.871
+"log(Albumin)",-2.5069,-2.53
+"log(Prothrombin)",2.3868,2.38
+"EdemaScore",0.89631,0.859
