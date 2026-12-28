@@ -156,7 +156,7 @@ def main():
     plots.confusion_matrices(y_test, probabilities, thresholds, figures / "confusion_matrices.png")
     plots.ablations(ablation_table, figures / "ablations.png")
     plots.importance(importance_table, selected, figures / "permutation_importance.png")
-    print(test_table[["model", "roc_auc", "roc_auc_low", "roc_auc_high", "pr_auc"]]
+    print(test_table[["model", "roc_auc", "roc_auc_low", "roc_auc_high", "average_precision"]]
           .round(3).to_string(index=False))
     print(f"Finished in {(time.time() - started) / 60:.1f} minutes")
 

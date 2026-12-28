@@ -1,167 +1,144 @@
 # Predicting mortality in primary biliary cholangitis
 
-Which clinical and laboratory findings at study entry predict death in patients with primary biliary cholangitis (PBC), and how well can machine learning models use them? This project answers the question with six classifiers in Python and a survival analysis in R, using the public Mayo Clinic PBC data.
+A biomedical machine learning and survival analysis project investigating the prognostic value of baseline clinical and laboratory measurements in primary biliary cholangitis (PBC). The study compares six classifiers in Python and complementary statistical and time-to-event models in R.
 
-**Main result.** A regularised logistic regression separates patients who died from those alive at last contact with a cross-validated ROC-AUC of 0.84 and a held-out test ROC-AUC of 0.88 (95% CI 0.82 to 0.94). More complex models were not clearly better. Bilirubin is by far the strongest predictor.
+**Key result:** Regularised logistic regression was selected using a training-based one-standard-error rule. It achieved a development cross-validation ROC-AUC of **0.838** and an internal held-out ROC-AUC of **0.883 (95% CI: 0.816–0.940)**, with an Average Precision of **0.832**. Bilirubin was the leading predictor in the classification and survival analyses.
 
-This is the second version of the project. The first reported a test ROC-AUC of 0.845, but used follow-up time as a predictor and had other errors. They are explained in [docs/METHODOLOGY.md](docs/METHODOLOGY.md) and summarised [below](#what-changed-from-the-first-version).
+[Research report (PDF)](reports/report.pdf) · [Report source](reports/report.md) · [Detailed methodology](docs/METHODOLOGY.md)
 
-## Clinical background
+## Clinical background and data
 
-PBC is a chronic autoimmune disease that destroys the small bile ducts and can progress to cirrhosis and liver failure. It was called primary biliary *cirrhosis* until 2015, although cirrhosis is present only in advanced disease. The dataset is often published as a "cirrhosis" dataset, but its patients have PBC at all four histologic stages. The results should not be applied to cirrhosis from other causes.
+PBC is a chronic autoimmune cholestatic liver disease that can progress to cirrhosis and liver failure. The study population represents PBC across histological stages, not cirrhosis of all causes.
 
-## Data
+The [UCI Cirrhosis Patient Survival Prediction dataset](https://doi.org/10.24432/C5R02G) contains 418 patients from a Mayo Clinic study conducted between 1974 and 1984 and is distributed under CC BY 4.0. It includes 312 randomised trial participants and 106 observational patients.
 
-[UCI dataset 878](https://doi.org/10.24432/C5R02G), from the Mayo Clinic trial of D-penicillamine (1974 to 1984). It is public, de-identified and licensed CC BY 4.0. The pipeline downloads it and verifies its checksum. The values were also checked against `survival::pbc` in R.
+| Recorded outcome | Patients |
+|---|---:|
+| Death (D) | 161 |
+| Censored alive (C) | 232 |
+| Censored at liver transplantation (CL) | 25 |
+| **Total** | **418** |
 
-| | Patients | Notes |
-|---|---:|---|
-| Randomised in the trial | 312 | Nearly complete data |
-| Followed, not randomised | 106 | Nine variables never recorded |
-| **Total** | **418** | |
-| `D`: died | 161 | |
-| `C`: censored | 232 | Alive at last contact |
-| `CL`: censored at transplantation | 25 | Not "lost to follow-up" |
+Classification compares recorded death with censoring alive, excluding transplantation in the primary binary outcome. Survival analysis includes all 418 patients before model-specific complete-case restrictions. The binary classifier does not estimate mortality risk over a fixed clinical time horizon.
 
-The UCI file contains a malformed missing-value code, `NaNN`, which makes pandas read four laboratory columns as text unless it is handled.
+## Methodology
 
-## Methods
+- **Clinical data audit:** missingness patterns were investigated separately by study cohort; extreme laboratory values were reviewed against other clinical indicators and the source dataset.
+- **Predictors:** 16 baseline demographic, clinical, laboratory and histological variables. Follow-up duration, treatment assignment, patient identifiers and outcome status are excluded from classification inputs.
+- **Preprocessing:** logarithmic transformation of seven laboratory variables, standardisation and median imputation. Learned parameters are fitted inside training folds.
+- **Sensitivity analysis:** alternative imputation methods, extreme-value handling, transformations, engineered features and outcome definitions were evaluated on training data.
+- **Model development:** stratified 70:30 split (275 training patients; 118 held-out patients), repeated stratified five-fold cross-validation with three repeats, grid search using log loss, and model selection using the one-standard-error rule.
+- **Evaluation:** ROC-AUC, Average Precision, calibration and threshold-dependent metrics; thresholds estimated from out-of-fold training predictions; 2,000 stratified bootstrap replicates for held-out confidence intervals.
+- **Survival analysis:** Kaplan–Meier estimation, cumulative incidence accounting for transplantation as a competing event, and Cox regression with functional-form and proportional hazards assessments.
 
-**Classification (Python).** The outcome is recorded death (`D`) against censored alive (`C`); transplanted patients are excluded, as in the original question.
+Median imputation was selected as a transparent baseline after comparing it with median plus missingness indicators, multivariable KNN and iterative imputation. The similar observed discrimination did not establish equivalence across methods or patient cohorts. No measurements were removed or capped solely because of statistical extremeness.
 
-1. Stratified split: 275 training patients (113 deaths) and 118 test patients (48 deaths).
-2. Sixteen baseline predictors: age, sex, clinical signs, laboratory values and histologic stage. Follow-up time and treatment are not predictors.
-3. Log transformation, standardisation and median imputation, all fitted within each training fold.
-4. Six models tuned on the same 15 folds (5-fold cross-validation, repeated 3 times).
-5. Selection of the simplest model within one standard error of the best cross-validated ROC-AUC.
-6. One evaluation on the test set, with 2,000 bootstrap resamples for confidence intervals.
-
-**Preprocessing choices** were tested on training patients only. Four imputation methods performed equally well. Deleting "outliers" lowered performance. Two engineered features (prothrombin/albumin ratio, and ascites with edema) added nothing beyond their components and are not used.
-
-**Survival analysis (R).** Kaplan-Meier curves, cumulative incidence with transplantation as a competing event, and Cox regression with tests of its assumptions, using all 418 patients.
+Full scientific justification and the clinical data audit are available in the [methodology](docs/METHODOLOGY.md).
 
 ## Results
 
 ### Classification
 
-| Model | CV ROC-AUC (SE) | Test ROC-AUC (95% CI) | Test PR-AUC | Sensitivity | Specificity | F1 | Brier |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| **Logistic Regression (selected)** | 0.838 (0.027) | 0.883 (0.816-0.940) | 0.832 | 0.854 | 0.771 | 0.781 | 0.138 |
-| SVM | 0.858 (0.026) | 0.855 (0.782-0.920) | 0.787 | 0.688 | 0.843 | 0.717 | 0.158 |
-| Random Forest | 0.829 (0.029) | 0.856 (0.780-0.920) | 0.800 | 0.688 | 0.857 | 0.725 | 0.151 |
-| Gradient Boosting | 0.817 (0.031) | 0.861 (0.790-0.924) | 0.810 | 0.667 | 0.857 | 0.711 | 0.151 |
-| AdaBoost | 0.810 (0.035) | 0.853 (0.780-0.918) | 0.781 | 0.750 | 0.829 | 0.750 | 0.166 |
-| Decision Tree | 0.743 (0.033) | 0.838 (0.762-0.906) | 0.746 | 0.771 | 0.829 | 0.763 | 0.161 |
-
-PR-AUC should be compared with the 0.41 proportion of deaths. Confidence intervals for all metrics are in [test_performance.csv](results/tables/test_performance.csv).
+| Model | CV ROC-AUC | Held-out ROC-AUC (95% CI) | Average Precision |
+|---|---:|---:|---:|
+| **Logistic Regression (selected)** | **0.838** | **0.883 (0.816–0.940)** | **0.832** |
+| Decision Tree | 0.743 | 0.838 (0.762–0.906) | 0.746 |
+| SVM | 0.858 | 0.855 (0.782–0.920) | 0.787 |
+| Random Forest | 0.829 | 0.856 (0.780–0.920) | 0.800 |
+| AdaBoost | 0.810 | 0.853 (0.780–0.918) | 0.781 |
+| Gradient Boosting | 0.817 | 0.861 (0.790–0.924) | 0.810 |
 
 ![Model comparison](results/figures/model_comparison.png)
 
-**The test result is probably optimistic.** Five of the six models scored higher on the test set than in cross-validation, which suggests that this split was an easy one. The cross-validated 0.84 is the more cautious estimate. No model differs clearly from the selected one on the test set: every 95% interval for the difference in ROC-AUC includes zero.
+Although SVM achieved the highest development ROC-AUC, the simpler logistic regression model was within one corrected standard error of that score. The held-out result should be interpreted cautiously: five of the six models performed better on the internal test split than in cross-validation, suggesting a potentially favourable split. The development scores are also subject to selection optimism.
 
 ![ROC and precision-recall curves](results/figures/roc_pr_curves.png)
 
-Calibration is acceptable given the sample size (slope 1.22, intercept -0.24). Risks are somewhat overestimated for low-risk patients.
+The complete evaluation, including calibration and threshold-dependent metrics, is available in [test_performance.csv](results/tables/test_performance.csv).
 
-<img src="results/figures/calibration.png" alt="Calibration plot" width="420">
+### Survival analysis
 
-### Survival
+The reference Cox model included 416 complete cases and 160 deaths, with an optimism-corrected concordance index of **0.831**. Higher bilirubin was associated with a hazard ratio of **1.82 per doubling** (95% CI: 1.62–2.04), conditional on the other reference predictors. The estimated median net survival was 9.3 years (95% CI: 8.5–10.5).
 
-Median survival was 9.3 years (95% CI 8.5 to 10.5). The main Cox model uses the five variables of the published Mayo model (416 patients, 160 deaths; optimism-corrected C-index 0.83).
+![Adjusted Cox hazard ratios](results/figures/forest_cox.png)
 
-![Adjusted hazard ratios](results/figures/forest_cox.png)
-
-![Kaplan-Meier curves](results/figures/kaplan_meier.png)
-
-The effect of prothrombin time is not constant. A 10% increase raises the hazard by 62% in the first three years, with no clear effect afterwards.
-
-## Clinical interpretation
-
-- **Bilirubin** dominates both analyses. Each doubling is associated with an 82% higher hazard of death.
-- Older age, low albumin, edema and prolonged prothrombin time are also associated with death, in line with the Mayo model.
-- **D-penicillamine** shows no survival benefit (hazard ratio 1.06, 95% CI 0.75 to 1.50).
-- These are associations. They support prognosis, not conclusions about what would happen if a value were treated.
-
-## What changed from the first version
-
-The original script was re-run on the same data and reproduced its reported 0.845.
-
-| Problem in the first version | Correction |
-|---|---|
-| `N_Days` (follow-up time) used as a predictor. Removing it alone lowers the original ROC-AUC from 0.845 to 0.811 | Excluded, and enforced by a test |
-| Imputation, outlier removal and feature selection done before the split | All fitted within training folds |
-| 49 patients with high bilirubin (84% died) recoded as "missing" | Values kept and log-transformed |
-| SVM probabilities inverted (ROC-AUC 0.226; correct value 0.774) | Fixed, with a regression test |
-| `Fluid_Overload` was 0 for every patient; `INR` was a rescaled copy of prothrombin time | Fixed; removed |
-| `CL` described as dropout | Treated as transplantation |
-| Missing cholesterol coded as "normal", giving a false protective effect | Effect disappears without this coding |
-
-| ROC-AUC on each version's own test set | First version | N_Days removed only | Corrected |
-|---|---:|---:|---:|
-| Logistic Regression (tuned) | 0.845 | 0.811 | 0.883 |
-| Random Forest | 0.866 | 0.814 | 0.856 |
-| Gradient Boosting | 0.861 | 0.788 | 0.861 |
-| AdaBoost | 0.841 | 0.800 | 0.853 |
-| Decision Tree | 0.700 | 0.675 | 0.838 |
-| SVM | 0.774 (reported as 0.226) | 0.720 | 0.855 |
-
-The first two columns share a test set of 152 patients. The corrected column uses a different one of 118 patients, so **0.883 against 0.845 is not evidence of better performance**. What improved is that the estimate is no longer based on information from the future.
+Prothrombin time did not satisfy the proportional hazards assumption; supplementary analysis indicated a stronger association with mortality during the first three years. The survival results describe associations, not causal effects.
 
 ## Limitations
 
-- **Outcome.** The classifier predicts a recorded death during unequal follow-up, not risk over a fixed period. The Cox model is better suited to prognosis. For death within three years, cross-validated ROC-AUC was 0.88.
-- **Sample size.** With 48 deaths in the test set, the intervals are wide and small differences between models cannot be detected.
-- **No external validation.** All patients come from one centre and were enrolled from 1974 to 1984, before ursodeoxycholic acid became standard treatment. Risks today would be different.
-- **Missing data.** Imputation assumes that values are missing at random given enrolment, which cannot be tested. Single imputation is used.
-- **Development choices.** Logistic regression's solver and the tuning metric were changed after seeing cross-validation results, but before any corrected test result.
-- **Not for clinical use.**
+- The cohort is small, historical and drawn from a single centre; no external validation was performed.
+- Classification ignores unequal follow-up duration and excludes patients transplanted during follow-up.
+- Single median imputation cannot recover structurally unmeasured clinical values or quantify imputation uncertainty. Performance by enrolment cohort has not been independently established.
+- Cross-validation was used for both tuning and model-family selection, rather than nested validation.
+- The internal held-out set has been inspected during project review and implementation verification; it is not a fresh independent validation cohort.
+
+**Research use only.** The models are not validated for clinical decision-making.
 
 ## Repository structure
 
-```
-run_pipeline.py        Runs the full Python workflow
-cirrhosis/             Data loading, features, preprocessing, models, evaluation, plots
-R/                     Baseline tables, logistic regression, survival analysis
-tests/                 Tests for data handling, features, leakage and evaluation
+```text
+cirrhosis/             Python ML modules
+R/                     Descriptive statistics and survival analysis
+docs/                  Detailed research methodology
+reports/               Research report (Markdown and PDF)
 results/               Generated tables and figures
-reports/               Scientific report (Markdown and PDF)
-docs/METHODOLOGY.md    Each correction, with its reasoning and effect
-notebooks/             Original exploratory notebook, archived
-legacy/                Original scripts and report, and a script to reproduce them
+tests/                 Automated tests
+run_pipeline.py        Reproducible Python workflow
+requirements.txt       Python dependencies
+notebooks/             Archived exploratory analysis
+legacy/                Archived analysis and supporting materials
 ```
 
-## Installation and use
+## Reproduce the analysis
 
-Tested with Python 3.12 and, for the survival analysis, R 4.5.
+The project uses Python 3.12 and R 4.5. From the repository root:
 
 ```bash
 git clone https://github.com/shoham-amira/cirrhosis-prediction.git
 cd cirrhosis-prediction
 python -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
+```
 
-python run_pipeline.py             # about 4 minutes; downloads the data
-python -m pytest
+Activate the environment:
 
-Rscript -e 'install.packages(c("survival", "glmnet", "cmprsk"))'
+```bash
+# Windows (Command Prompt)
+.venv\Scripts\activate
+
+# macOS / Linux
+source .venv/bin/activate
+```
+
+Install dependencies and run the Python analysis:
+
+```bash
+python -m pip install -r requirements.txt
+python -m pytest -q
+python run_pipeline.py
+```
+
+The pipeline downloads the public dataset if needed and verifies its SHA-256 checksum, including when reusing an existing local copy. The workflow accepts `--data`, `--results` and `--jobs` arguments.
+
+Run the R analyses:
+
+```bash
+Rscript -e "install.packages(c('survival', 'glmnet', 'cmprsk'))"
 Rscript R/01_descriptive_logistic.R
 Rscript R/02_survival.R
 ```
 
-`run_pipeline.py` accepts `--data`, `--results` and `--jobs`.
+Regenerate the PDF after the results and report source are updated (requires Chrome, Chromium or Edge):
 
-**Reproducibility.** Package versions are pinned, the dataset checksum is verified, and all random steps use seed 42. To reproduce the first version's results, run `python legacy/reproduce_original.py original` (or `without_n_days`). To rebuild the PDF report, run `python reports/build_pdf.py`.
+```bash
+python reports/build_pdf.py
+```
 
 ## References
 
-1. Dickson ER, Grambsch PM, Fleming TR, Fisher LD, Langworthy A. Prognosis in primary biliary cirrhosis: model for decision making. *Hepatology* 1989;10:1-7.
-2. Fleming TR, Harrington DP. *Counting Processes and Survival Analysis*. Wiley, 1991.
-3. Therneau TM, Grambsch PM. *Modeling Survival Data: Extending the Cox Model*. Springer, 2000.
-4. Fine JP, Gray RJ. A proportional hazards model for the subdistribution of a competing risk. *J Am Stat Assoc* 1999;94:496-509.
-5. Kaufman S, Rosset S, Perlich C, Stitelman O. Leakage in data mining: formulation, detection, and avoidance. *ACM Trans Knowl Discov Data* 2012;6(4):15.
-6. Nadeau C, Bengio Y. Inference for the generalization error. *Mach Learn* 2003;52:239-281.
-7. Collins GS, et al. TRIPOD+AI statement: updated guidance for reporting clinical prediction models that use regression or machine learning methods. *BMJ* 2024;385:e078378.
-8. Beuers U, et al. Changing nomenclature for PBC: from 'cirrhosis' to 'cholangitis'. *Gut* 2015;64:1671-1672.
+1. UCI Machine Learning Repository. [Cirrhosis Patient Survival Prediction Dataset](https://doi.org/10.24432/C5R02G).
+2. Dickson ER, et al. Prognosis in primary biliary cirrhosis: model for decision making. *Hepatology*. 1989. [DOI](https://doi.org/10.1002/hep.1840100102).
+3. Therneau TM, Grambsch PM. *Modeling Survival Data: Extending the Cox Model*. Springer; 2000. [DOI](https://doi.org/10.1007/978-1-4757-3294-8).
+4. Fine JP, Gray RJ. A proportional hazards model for the subdistribution of a competing risk. *JASA*. 1999. [DOI](https://doi.org/10.1080/01621459.1999.10474144).
+5. Collins GS, et al. TRIPOD+AI statement. *BMJ*. 2024. [DOI](https://doi.org/10.1136/bmj-2023-078378).
 
-This project began in an academic research methods workshop.
+**Author:** Shoham Amira

@@ -28,7 +28,7 @@ def candidate_models():
     """Return ``{name: (estimator, grid)}`` ordered from simplest to most complex."""
     seed = config.SEED
     # Platt scaling is fitted on out-of-fold SVM scores.
-    svm = CalibratedClassifierCV(SVC(), method="sigmoid", cv=5, ensemble=False)
+    svm = SVC()
     return {
         "Logistic Regression": (
             # saga supports L1 and L2 and, unlike liblinear, leaves the intercept
@@ -43,8 +43,8 @@ def candidate_models():
         "SVM": (
             svm,
             {
-                "model__estimator__C": [0.1, 1, 10],
-                "model__estimator__gamma": ["scale", 0.01, 0.003],
+                "estimator__model__C": [0.1, 1, 10],
+                "estimator__model__gamma": ["scale", 0.01, 0.003],
             },
         ),
         "Random Forest": (
@@ -67,10 +67,23 @@ def candidate_models():
 
 
 def make_pipeline(estimator, features, **preprocessing):
-    """Join preprocessing and a classifier so both are refitted in every fold."""
-    return Pipeline(
-        [("preprocess", make_preprocessor(features, **preprocessing)), ("model", estimator)]
-    )
+
+    pipeline = Pipeline([
+        ("preprocess", make_preprocessor(
+            features, **preprocessing
+        )),
+        ("model", estimator)
+    ])
+
+    if isinstance(estimator, SVC):
+        return CalibratedClassifierCV(
+            estimator=pipeline,
+            method="sigmoid",
+            cv=5,
+            ensemble=False
+        )
+
+    return pipeline
 
 
 def tune(name, X, y, features, n_jobs=1, **preprocessing):

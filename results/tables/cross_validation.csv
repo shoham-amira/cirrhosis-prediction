@@ -1,7 +1,7 @@
 model,cv_roc_auc,cv_se,train_fold_roc_auc,cv_log_loss,best_parameters
 Logistic Regression,0.8376,0.0265,0.8744,0.4994,"{""C"": 0.3, ""penalty"": ""l1""}"
 Decision Tree,0.7428,0.0330,0.8145,0.6242,"{""max_depth"": 2, ""min_samples_leaf"": 20}"
-SVM,0.8578,0.0258,0.8949,0.4900,"{""C"": 0.1, ""gamma"": ""scale""}"
+SVM,0.8578,0.0258,0.8949,0.4886,"{""C"": 0.1, ""gamma"": ""scale""}"
 Random Forest,0.8291,0.0293,1.0000,0.4973,"{""max_features"": 0.5, ""min_samples_leaf"": 1}"
 AdaBoost,0.8096,0.0350,0.8904,0.5328,"{""learning_rate"": 0.05, ""n_estimators"": 150}"
 Gradient Boosting,0.8173,0.0312,0.9079,0.5083,"{""learning_rate"": 0.03, ""max_depth"": 1, ""n_estimators"": 150}"

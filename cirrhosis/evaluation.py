@@ -32,7 +32,7 @@ def metrics(y, probability, threshold):
     sensitivity, specificity = sensitivity_specificity(y, predicted)
     return {
         "roc_auc": roc_auc_score(y, probability),
-        "pr_auc": average_precision_score(y, probability),
+        "average_precision": average_precision_score(y, probability),
         "sensitivity": sensitivity,
         "specificity": specificity,
         "f1": f1_score(y, predicted, zero_division=0),

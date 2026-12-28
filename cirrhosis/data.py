@@ -20,14 +20,23 @@ EDEMA_CODES = {"N": 0.0, "S": 0.5, "Y": 1.0}
 
 
 def download(path=config.DEFAULT_DATA_PATH):
-    """Download the UCI file unless present, and verify its checksum."""
     path = Path(path)
+
     if not path.exists():
         path.parent.mkdir(parents=True, exist_ok=True)
-        with urllib.request.urlopen(config.DATA_URL, timeout=60) as response:
+
+        with urllib.request.urlopen(
+            config.DATA_URL, timeout=60
+        ) as response:
             content = response.read()
+
         _verify(content)
         path.write_bytes(content)
+
+    else:
+        content = path.read_bytes()
+        _verify(content)
+
     return path
 
 

@@ -155,3 +155,39 @@ def test_logistic_regression_pipeline_accepts_missing_values(synthetic):
     X, y = synthetic
     pipeline = models.make_pipeline(LogisticRegression(), list(X.columns)).fit(X, y)
     assert pipeline.predict(X).shape == y.shape
+
+def test_existing_invalid_dataset_is_rejected(tmp_path):
+    path = tmp_path / "cirrhosis.csv"
+    path.write_bytes(b"invalid data")
+
+    with pytest.raises(ValueError, match="Unexpected dataset checksum"):
+        data.download(path)
+
+def test_average_precision():
+    y = np.array([0, 0, 1, 1])
+    probabilities = np.array([0.1, 0.6, 0.4, 0.9])
+
+    result = evaluation.metrics(y, probabilities, 0.5)
+
+    assert result["average_precision"] == pytest.approx(5 / 6)
+
+def test_svm_calibration_wraps_preprocessing():
+
+    from sklearn.calibration import CalibratedClassifierCV
+    from sklearn.pipeline import Pipeline
+
+    estimator, grid = models.candidate_models()["SVM"]
+
+    calibrated = models.make_pipeline(
+        estimator,
+        config.BASELINE_FEATURES
+    )
+
+    assert isinstance(calibrated, CalibratedClassifierCV)
+
+    assert isinstance(calibrated.estimator, Pipeline)
+
+    assert "preprocess" in calibrated.estimator.named_steps
+    assert "model" in calibrated.estimator.named_steps
+
+    assert set(grid).issubset(calibrated.get_params().keys())
