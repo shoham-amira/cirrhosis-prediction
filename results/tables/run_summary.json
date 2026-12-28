@@ -1,0 +1,8 @@
+{
+  "selected_model": "Logistic Regression",
+  "train_patients": 275,
+  "train_deaths": 113,
+  "test_patients": 118,
+  "test_deaths": 48,
+  "seed": 42
+}

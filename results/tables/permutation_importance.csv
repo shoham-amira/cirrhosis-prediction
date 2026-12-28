@@ -1,0 +1,17 @@
+feature,importance,sd
+Bilirubin,0.1052,0.0377
+Prothrombin,0.0243,0.0047
+Age,0.0214,0.0201
+Alk_Phos,0.0136,0.0216
+Hepatomegaly,0.0105,0.0135
+Ascites,0.0056,0.0082
+Edema,0.0036,0.0023
+Stage,0.0024,0.0088
+Cholesterol,-0.0002,0.0004
+Tryglicerides,-0.0003,0.0006
+Copper,-0.0003,0.0004
+Sex,-0.0014,0.0028
+Platelets,-0.0018,0.0039
+Albumin,-0.0022,0.0036
+SGOT,-0.0024,0.0053
+Spiders,-0.0029,0.0060

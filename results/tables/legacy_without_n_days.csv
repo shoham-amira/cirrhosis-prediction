@@ -1,0 +1,8 @@
+model,AUC-train,AUC-test
+Logistic Regression,0.8820,0.8131
+Decision Tree,1.0000,0.6754
+Random Forest,1.0000,0.8144
+SVM,0.2332,0.2805
+AdaBoost,0.9150,0.7999
+Gradient Boosting Machine,0.9999,0.7884
+Tuned Logistic Regression,0.8862,0.8114

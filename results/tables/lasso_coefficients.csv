@@ -1,0 +1,18 @@
+"term","lambda_min","lambda_1se"
+"D-penicillamine vs placebo",0,0
+"Age (per year)",0.023816,0.01076
+"Male sex",0.066983,0
+"Ascites",0.064158,0
+"Hepatomegaly",0.047278,0
+"Spider angiomas",0,0
+"Edema (none to refractory)",0.19219,0
+"Bilirubin (per doubling)",0.45954,0.41345
+"Cholesterol (per doubling)",0,0
+"Albumin (per g/dL)",0,0
+"Urine copper (per doubling)",0.24136,0.16616
+"Alk. phosphatase (per doubling)",0.34239,0.18261
+"SGOT/AST (per doubling)",0,0
+"Triglycerides (per doubling)",0,0
+"Platelets (per 100)",0,0
+"Prothrombin time (per 10% increase)",0.48872,0.36303
+"Histologic stage (per stage)",0.11905,0.034615

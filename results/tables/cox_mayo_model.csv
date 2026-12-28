@@ -1,0 +1,6 @@
+"term","estimate","low","high","p"
+"Age (per year)",1.0405,1.025,1.0562,2.1236e-07
+"Bilirubin (per doubling)",1.8182,1.6242,2.0353,2.8074e-25
+"Albumin (per g/dL)",0.46921,0.31143,0.70691,0.00029617
+"Prothrombin time (per 10% increase)",1.2538,1.0863,1.4472,0.0019971
+"Edema (none to refractory)",2.4648,1.447,4.1984,0.0009008

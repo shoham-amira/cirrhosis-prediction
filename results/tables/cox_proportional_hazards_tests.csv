@@ -1,0 +1,25 @@
+"model","term","chisq","p"
+"Main model","Age (per year)",0.029327,0.86403
+"Main model","Bilirubin (per doubling)",1.0203,0.31246
+"Main model","Albumin (per g/dL)",1.7578,0.1849
+"Main model","Prothrombin time (per 10% increase)",9.2625,0.0023389
+"Main model","Edema (none to refractory)",3.4058,0.064967
+"Main model","GLOBAL",14.034,0.015396
+"Full model","Drug",0.40224,0.52593
+"Full model","Age (per year)",1.499,0.22083
+"Full model","Sex",0.020759,0.88544
+"Full model","Ascites",2.026,0.15462
+"Full model","Hepatomegaly",0.1506,0.69796
+"Full model","Spiders",0.12109,0.72786
+"Full model","Edema (none to refractory)",5.0993,0.023935
+"Full model","Bilirubin (per doubling)",1.1185,0.29024
+"Full model","Cholesterol (per doubling)",12.514,0.00040388
+"Full model","Albumin (per g/dL)",0.14278,0.70553
+"Full model","Urine copper (per doubling)",0.95758,0.3278
+"Full model","Alk. phosphatase (per doubling)",0.5762,0.44781
+"Full model","SGOT/AST (per doubling)",0.51408,0.47338
+"Full model","Triglycerides (per doubling)",1.7816,0.18195
+"Full model","Platelets (per 100)",1.2461,0.2643
+"Full model","Prothrombin time (per 10% increase)",4.9875,0.025531
+"Full model","Histologic stage (per stage)",2.6608,0.10285
+"Full model","GLOBAL",22.96,0.15054

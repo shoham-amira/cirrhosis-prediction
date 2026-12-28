@@ -1,0 +1,4 @@
+"quantity","years","low","high"
+"Median survival, transplant censored (n=418)",9.295,8.46,10.549
+"Median survival, transplants excluded (n=393)",9.1937,7.7947,10.511
+"Median follow-up, reverse Kaplan-Meier",6.475,6.1355,7.0171

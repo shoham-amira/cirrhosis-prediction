@@ -1,0 +1,21 @@
+model,variant,cv_roc_auc,difference,difference_se
+Logistic Regression,"Reference (baseline features, median imputation)",0.8318,0.0000,0.0000
+Logistic Regression,Imputation: median + missing indicators,0.8313,-0.0005,0.0038
+Logistic Regression,Imputation: multivariable KNN,0.8303,-0.0015,0.0066
+Logistic Regression,Imputation: iterative regression,0.8322,0.0004,0.0064
+Logistic Regression,Outliers: clipped to IQR fences,0.8349,0.0031,0.0048
+Logistic Regression,Outliers: deleted beyond IQR fences,0.8130,-0.0188,0.0118
+Logistic Regression,Features: without Stage,0.8307,-0.0011,0.0057
+Logistic Regression,Features: + Prothrombin/Albumin ratio,0.8321,0.0003,0.0023
+Logistic Regression,Features: + Fluid_Overload,0.8305,-0.0013,0.0030
+Logistic Regression,Leakage demonstration: + N_Days,0.8423,0.0105,0.0099
+Random Forest,"Reference (baseline features, median imputation)",0.8366,0.0000,0.0000
+Random Forest,Imputation: median + missing indicators,0.8367,0.0001,0.0048
+Random Forest,Imputation: multivariable KNN,0.8362,-0.0004,0.0096
+Random Forest,Imputation: iterative regression,0.8378,0.0013,0.0091
+Random Forest,Outliers: clipped to IQR fences,0.8364,-0.0002,0.0010
+Random Forest,Outliers: deleted beyond IQR fences,0.8120,-0.0246,0.0151
+Random Forest,Features: without Stage,0.8372,0.0006,0.0067
+Random Forest,Features: + Prothrombin/Albumin ratio,0.8345,-0.0021,0.0076
+Random Forest,Features: + Fluid_Overload,0.8405,0.0039,0.0049
+Random Forest,Leakage demonstration: + N_Days,0.8656,0.0291,0.0120
