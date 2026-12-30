@@ -4,7 +4,7 @@ A biomedical machine learning and survival analysis project investigating the pr
 
 **Key result:** Regularised logistic regression was selected using a training-based one-standard-error rule. It achieved a development cross-validation ROC-AUC of **0.838** and an internal held-out ROC-AUC of **0.883 (95% CI: 0.816–0.940)**, with an Average Precision of **0.832**. Bilirubin was the leading predictor in the classification and survival analyses.
 
-[Research report (PDF)](reports/report.pdf) · [Report source](reports/report.md) · [Detailed methodology](docs/METHODOLOGY.md)
+[Research report (PDF)](reports/report.pdf) · [Report source](reports/report.md) · [Detailed methodology](docs/METHODOLOGY.md) · [Clinical data audit](notebooks/clinical_data_audit.ipynb)
 
 ## Clinical background and data
 
@@ -33,7 +33,7 @@ Classification compares recorded death with censoring alive, excluding transplan
 
 Median imputation was selected as a transparent baseline after comparing it with median plus missingness indicators, multivariable KNN and iterative imputation. The similar observed discrimination did not establish equivalence across methods or patient cohorts. No measurements were removed or capped solely because of statistical extremeness.
 
-Full scientific justification and the clinical data audit are available in the [methodology](docs/METHODOLOGY.md).
+The full scientific justification is available in the [methodology](docs/METHODOLOGY.md), and the supporting exploratory analysis in the [clinical data audit notebook](notebooks/clinical_data_audit.ipynb).
 
 ## Results
 
@@ -85,8 +85,7 @@ results/               Generated tables and figures
 tests/                 Automated tests
 run_pipeline.py        Reproducible Python workflow
 requirements.txt       Python dependencies
-notebooks/             Archived exploratory analysis
-legacy/                Archived analysis and supporting materials
+notebooks/             Clinical data audit
 ```
 
 ## Reproduce the analysis
@@ -94,8 +93,8 @@ legacy/                Archived analysis and supporting materials
 The project uses Python 3.12 and R 4.5. From the repository root:
 
 ```bash
-git clone https://github.com/shoham-amira/cirrhosis-prediction.git
-cd cirrhosis-prediction
+git clone https://github.com/shoham-amira/liver-disease-mortality-prediction.git
+cd liver-disease-mortality-prediction
 python -m venv .venv
 ```
 

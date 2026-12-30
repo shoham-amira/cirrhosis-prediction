@@ -1,4 +1,4 @@
-"""Run the corrected modelling workflow from raw data to tables and figures.
+"""Run the modelling workflow from raw data to tables and figures.
 
     python run_pipeline.py [--data PATH] [--results DIR] [--jobs N]
 """

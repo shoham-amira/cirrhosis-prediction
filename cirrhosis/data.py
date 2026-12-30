@@ -70,7 +70,7 @@ def make_target(df, definition="death_excluding_transplant"):
     ``C`` is censored (alive at last contact), ``CL`` is censored at liver
     transplantation and ``D`` is death.
 
-    death_excluding_transplant  D vs C; CL removed (the original question)
+    death_excluding_transplant  D vs C; CL removed (primary outcome)
     death_transplant_as_alive   D vs C or CL
     death_or_transplant         D or CL vs C
     death_within_3_years        death by 3 years vs known alive at 3 years;

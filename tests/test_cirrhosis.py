@@ -1,4 +1,4 @@
-"""Tests for the steps where the original analysis went wrong."""
+"""Tests for data loading, preprocessing, model selection and evaluation."""
 
 import numpy as np
 import pandas as pd
@@ -85,7 +85,7 @@ def test_imputation_leaves_no_missing_values(synthetic, strategy):
 
 
 def test_knn_imputation_uses_other_columns(synthetic):
-    """The original imputed one column at a time, which reduces KNN to the mean."""
+    """KNN imputation must draw on other columns, not reduce to a constant value."""
     X, _ = synthetic
     column = X.columns.get_loc("Albumin")
     X = X.copy()
@@ -117,7 +117,7 @@ def test_outlier_fences_come_from_training_data():
 
 
 def test_positive_class_probability_is_not_inverted(synthetic):
-    """Guards against the original SVM error (AUC of 1 - p)."""
+    """Predicted probabilities must refer to the positive class (death)."""
     X, y = synthetic
     for name, (estimator, _) in models.candidate_models().items():
         pipeline = models.make_pipeline(estimator, list(X.columns)).fit(X, y)
