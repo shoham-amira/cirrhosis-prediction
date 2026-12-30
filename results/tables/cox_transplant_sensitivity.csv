@@ -4,11 +4,11 @@
 "Transplant censored (main)","Albumin (per g/dL)",0.46921,0.31143,0.70691,0.00029617
 "Transplant censored (main)","Prothrombin time (per 10% increase)",1.2538,1.0863,1.4472,0.0019971
 "Transplant censored (main)","Edema (none to refractory)",2.4648,1.447,4.1984,0.0009008
-"Transplanted patients excluded (original)","Age (per year)",1.0368,1.0213,1.0525,2.504e-06
-"Transplanted patients excluded (original)","Bilirubin (per doubling)",1.8528,1.652,2.078,5.8692e-26
-"Transplanted patients excluded (original)","Albumin (per g/dL)",0.45423,0.30095,0.68559,0.00017182
-"Transplanted patients excluded (original)","Prothrombin time (per 10% increase)",1.213,1.047,1.4053,0.010128
-"Transplanted patients excluded (original)","Edema (none to refractory)",2.3108,1.3542,3.9432,0.0021259
+"Transplanted patients excluded","Age (per year)",1.0368,1.0213,1.0525,2.504e-06
+"Transplanted patients excluded","Bilirubin (per doubling)",1.8528,1.652,2.078,5.8692e-26
+"Transplanted patients excluded","Albumin (per g/dL)",0.45423,0.30095,0.68559,0.00017182
+"Transplanted patients excluded","Prothrombin time (per 10% increase)",1.213,1.047,1.4053,0.010128
+"Transplanted patients excluded","Edema (none to refractory)",2.3108,1.3542,3.9432,0.0021259
 "Death or transplant","Age (per year)",1.0241,1.0098,1.0386,0.00092886
 "Death or transplant","Bilirubin (per doubling)",1.7823,1.6052,1.9788,2.6092e-27
 "Death or transplant","Albumin (per g/dL)",0.46102,0.31501,0.67469,6.7413e-05

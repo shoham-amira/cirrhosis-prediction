@@ -17,9 +17,9 @@ def fluid_overload(ascites, edema):
 def add_engineered_features(df):
     """Return a copy of ``df`` with the engineered features added.
 
-    The original "INR" (Prothrombin / 12) is deliberately absent. INR is
-    (patient PT / mean normal PT) ** ISI, and neither reagent constant was
-    recorded. Dividing by 12 only rescales Prothrombin and adds no information.
+    INR is not derived from Prothrombin. It is defined as
+    (patient PT / mean normal PT) ** ISI, and neither the laboratory reference
+    time nor the reagent sensitivity index (ISI) was recorded.
     """
     df = df.copy()
     df["Prothrombin_Albumin_Ratio"] = df["Prothrombin"] / df["Albumin"]

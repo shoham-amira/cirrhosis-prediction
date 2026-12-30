@@ -108,7 +108,7 @@ ph_table <- function(model, label) {
 write_table(rbind(ph_table(mayo, "Main model"), ph_table(full, "Full model")),
             "cox_proportional_hazards_tests")
 linear <- coxph(update(mayo_formula, . ~ . - log2_Bilirubin + Bilirubin), data = mayo_data)
-write_table(data.frame(bilirubin_form = c("log2 (used)", "linear (original report)"),
+write_table(data.frame(bilirubin_form = c("log2 (used)", "linear"),
                        AIC = c(AIC(mayo), AIC(linear))), "cox_functional_form")
 
 # Hazard ratios before and after three years, without assuming proportionality.
@@ -128,7 +128,7 @@ fine_gray <- crr(mayo_data$Years, mayo_event, as.matrix(mayo_data[, MAYO_COVARIA
 fg <- summary(fine_gray)
 sensitivity <- rbind(
   cbind(analysis = "Transplant censored (main)", mayo_table),
-  cbind(analysis = "Transplanted patients excluded (original)", effect_table(excluded)),
+  cbind(analysis = "Transplanted patients excluded", effect_table(excluded)),
   cbind(analysis = "Death or transplant", effect_table(composite)),
   data.frame(analysis = "Fine-Gray subdistribution hazard", term = MAYO_COVARIATES,
              estimate = fg$conf.int[, 1], low = fg$conf.int[, 3], high = fg$conf.int[, 4],
